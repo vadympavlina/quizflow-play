@@ -12,11 +12,12 @@ for (const status of ["lobby", "question"]) {
     await page.waitForTimeout(1200);
     const r = await page.evaluate(() => {
       const g = document.getElementById("theme-overlay"), p = document.getElementById("pattern-overlay"), lo = document.getElementById("lobby-overlay");
-      const loBg = getComputedStyle(lo).backgroundColor;
-      return { cls: g.classList.contains("qf-anim"), an: getComputedStyle(g, "::before").animationName, patAn: getComputedStyle(p).animationName, loBg, loShown: lo.classList.contains("show") };
+      const loBg = getComputedStyle(lo).backgroundColor, bl = g.querySelectorAll(".qf-bl");
+      return { cls: g.classList.contains("qf-anim"), n: bl.length, an: bl[0] ? getComputedStyle(bl[0]).animationName : "", patAn: getComputedStyle(p).animationName, loBg, loShown: lo.classList.contains("show") };
     });
     expect(r.cls).toBe(true);
-    expect(r.an).toBe("qfDriftA");
+    expect(r.n).toBeGreaterThanOrEqual(5);
+    expect(r.an).toBe("qfX");
     expect(r.patAn).toBe("none");
     if (status === "lobby") { expect(r.loShown).toBe(true); expect(r.loBg).toBe("rgba(0, 0, 0, 0)"); }   // екран очікування не закриває тему суцільним кольором
     expect(errors).toEqual([]);
