@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://quizflow-8a978-default-rtdb.europe-west1.firebasedatabase.app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="modulepreload" href="live-core.js?v=24">
+<link rel="modulepreload" href="live-core.js?v=25">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600;700;800&display=swap">
@@ -253,7 +253,8 @@
   .overlay p{font-size:15px;color:rgba(255,255,255,.7);margin:0;max-width:340px;line-height:1.5}
   .overlay .ico{font-size:60px;line-height:1;display:grid;place-items:center;opacity:.9}
   .overlay a{margin-top:6px;color:#fff;background:linear-gradient(135deg,#A78BFA,#7C3AED);text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px}
-  #lobby-overlay{background:linear-gradient(160deg,#0F1844,#1E3A8A)}
+  /* очікування: тема кімнати (у тому числі рухома) видна крізь екран, а в центрі легка тінь для тексту */
+  #lobby-overlay{background:radial-gradient(ellipse at 50% 46%,rgba(4,6,28,.4),transparent 72%)}
   #pause-overlay{background:rgba(5,8,30,.72);backdrop-filter:blur(14px)}
   #end-overlay,#kicked-overlay{background:rgba(5,8,30,.94);backdrop-filter:blur(14px);z-index:30}
   #kicked-overlay h2{color:#FCA5A5}
@@ -412,7 +413,7 @@ import {
   applyTheme, serverNow, watchFields, OPT_CLASSES, OPT_LETTERS, optMark, TYPE_LABELS, isFreeform, orderList,
   optionOrderFor, fmtNum, pageUrl, trackPresence, asIndexList, fitText, fitGroup, onRefit,
   richHtml, toast, plural, typeChip, textAnswers, avatarFill, avatarInner, update,
-} from "./live-core.js?v=24";
+} from "./live-core.js?v=25";
 import { openHeroPicker, closeHeroPicker } from "./hero-picker.js?v=3";
 
 const $ = (id) => document.getElementById(id);
