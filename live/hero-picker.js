@@ -2,7 +2,7 @@
 // openHeroPicker({ avatar, glasses, hat, outfit, hint, onSave }) — onSave(avatar, glasses, hat, outfit) зберігає вибір; якщо кине помилку, вікно лишається відкритим.
 // Телефон: велика шторка знизу (перегляд, вкладки «Герой» / «Окуляри» / «Капелюх» / «Одяг», сітка з іменами, велика кнопка «Готово»).
 // Великий екран: вікно по центру у дві колонки (ліворуч великий перегляд, праворуч вибір).
-import { AVATARS, GLASSES, HATS, CLOTHES, avatarInner, avatarInfo, randomAvatar, esc } from "./live-core.js?v=26";
+import { AVATARS, GLASSES, HATS, CLOTHES, avatarInner, avatarInfo, randomAvatar, esc } from "./live-core.js?v=27";
 
 const CSS = `
 .hp-back{--a:#5B4FE8;--a2:#4A3FD1;--ink:#1D1930;--ink2:#5F5876;--ink3:#8C86A3;--line:#E4E1F4;--soft:#F2F0FC;position:fixed;inset:0;z-index:60;background:rgba(20,14,60,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s;font-family:'Manrope',system-ui,sans-serif}
